@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上海两日约会行程 | 餐厅重选版</title>
+  <meta name="description" content="从全季酒店上海世博杨高南路店出发的上海两日约会行程，含交通、Citywalk、泰国菜、西餐、港式/云南菜和咖啡甜品备选。">
+  <style>
+    :root {
+      --ink: #18211f;
+      --muted: #63716e;
+      --paper: #f7f4ee;
+      --panel: #fff;
+      --line: rgba(24, 33, 31, .13);
+      --green: #1f5f54;
+      --red: #b44b3f;
+      --gold: #b7842f;
+      --sky: #2e6383;
+      --shadow: 0 18px 45px rgba(24, 34, 32, .12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    img { width: 100%; height: 100%; object-fit: cover; display: block; background: #ddd8ce; }
+    b { color: var(--ink); }
+
+    .hero {
+      min-height: 86vh;
+      position: relative;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7, 14, 17, .2), rgba(7, 14, 17, .68)),
+        url("assets/bund.jpg") center / cover;
+      z-index: -2;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 28%;
+      background: linear-gradient(180deg, rgba(247,244,238,0), var(--paper));
+      z-index: -1;
+    }
+    .hero-inner {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto 9vh;
+      color: #fff;
+    }
+    .eyebrow {
+      display: inline-flex;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.42);
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    h1 {
+      margin: 22px 0 16px;
+      max-width: 900px;
+      font-size: clamp(42px, 7vw, 84px);
+      line-height: .98;
+      font-weight: 780;
+      letter-spacing: 0;
+    }
+    .hero p {
+      max-width: 760px;
+      margin: 0;
+      color: rgba(255,255,255,.88);
+      font-size: 18px;
+    }
+
+    .quick {
+      width: min(1120px, calc(100% - 36px));
+      margin: -42px auto 70px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 3;
+    }
+    .quick div { padding: 22px; border-right: 1px solid var(--line); }
+    .quick div:last-child { border-right: 0; }
+    .quick strong { display: block; color: var(--muted); font-size: 14px; }
+    .quick span { display: block; margin-top: 7px; font-weight: 780; font-size: 20px; }
+
+    section {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto 76px;
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 22px;
+      align-items: end;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+    .tagline { margin: 10px 0 0; color: var(--muted); max-width: 720px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      color: var(--green);
+      background: rgba(31, 95, 84, .07);
+      font-size: 13px;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .route-card, .map-card, .venue, .note {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 26px rgba(24, 34, 32, .06);
+    }
+    .route-card { padding: 26px; }
+    .route-step {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .route-step:first-child { padding-top: 0; }
+    .route-step:last-child { border-bottom: 0; padding-bottom: 0; }
+    .time { color: var(--red); font-weight: 820; font-variant-numeric: tabular-nums; }
+    .route-step h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.25; }
+    .route-step p { margin: 0; color: var(--muted); }
+
+    .map-card { position: sticky; top: 18px; overflow: hidden; }
+    .map-photo { height: 300px; }
+    .map-body { padding: 22px; }
+    .map-body h3 { margin: 0 0 10px; font-size: 24px; }
+    .map-body p { margin: 0 0 14px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      color: var(--green);
+      background: rgba(31, 95, 84, .06);
+      font-size: 13px;
+      font-weight: 760;
+    }
+
+    .meal-block { margin-top: 28px; }
+    .meal-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .meal-title h3 { margin: 0; font-size: 24px; }
+    .meal-title span { color: var(--muted); font-size: 14px; }
+    .venues {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .venue { overflow: hidden; }
+    .venue .photo { aspect-ratio: 1.2 / .78; }
+    .venue-body { padding: 18px; }
+    .meta {
+      color: var(--gold);
+      font-weight: 820;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .venue h4 { margin: 8px 0 8px; font-size: 20px; line-height: 1.25; }
+    .venue p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .wide {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .note { padding: 26px; border-left: 6px solid var(--green); }
+    .note h3 { margin: 0 0 10px; font-size: 24px; }
+    .note p { margin: 0 0 10px; color: var(--muted); }
+    .source-list { color: var(--muted); font-size: 13px; columns: 2; column-gap: 36px; }
+    footer {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto 42px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .quick { grid-template-columns: 1fr 1fr; margin-top: -28px; }
+      .quick div:nth-child(2) { border-right: 0; }
+      .quick div:nth-child(1), .quick div:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .section-head, .day-grid, .wide { grid-template-columns: 1fr; }
+      .map-card { position: static; }
+      .venues { grid-template-columns: 1fr 1fr; }
+      .source-list { columns: 1; }
+    }
+    @media (max-width: 560px) {
+      .hero-inner, section, .quick, footer { width: calc(100% - 28px); }
+      .quick, .venues { grid-template-columns: 1fr; }
+      .quick div { border-right: 0; border-bottom: 1px solid var(--line); }
+      .quick div:last-child { border-bottom: 0; }
+      .route-step { grid-template-columns: 1fr; gap: 6px; }
+      .map-photo { height: 230px; }
+      .meal-title { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">全季酒店（上海世博杨高南路店）出发 · 餐厅重选版</div>
+      <h1>上海两日约会，吃得轻松也好拍。</h1>
+      <p>路线保留武康路、安福路、世博文化公园、豫园和外滩源；餐厅按你的新偏好筛选，安排泰国菜、西餐、港式/粤菜、云南菜和甜品咖啡，每个时段都有 2-3 个近距离备选。</p>
+    </div>
+  </header>
+
+  <div class="quick">
+    <div><strong>日期</strong><span>7.18 周六 - 7.19 周日</span></div>
+    <div><strong>出发点</strong><span>杨高南路 / 7 号线</span></div>
+    <div><strong>餐厅预算</strong><span>人均 200 内优先</span></div>
+    <div><strong>必选项</strong><span>泰国菜一顿</span></div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <h2>Day 1：安福路、武康路与泰国菜晚餐</h2>
+        <p class="tagline">第一天集中在徐汇/淮海中路一带，午餐选西餐，下午喝咖啡，晚餐安排泰国菜，之后打车去外滩夜景。</p>
+      </div>
+      <span class="pill">动线：7 号线直达常熟路</span>
+    </div>
+
+    <div class="day-grid">
+      <article class="route-card">
+        <div class="route-step">
+          <div class="time">10:00</div>
+          <div><h3>酒店 → 安福路</h3><p>步行或打车到 <b>杨高南路站</b>，坐 <b>7 号线往美兰湖方向</b> 到 <b>常熟路站</b>。出站后步行去安福路；打车目的地填 <b>安福路与武康路路口</b>。</p></div>
+        </div>
+        <div class="route-step">
+          <div class="time">11:00</div>
+          <div><h3>西餐 Brunch 三选一</h3><p>主推 Alimentari Grande；若排队，换 RAC Coffee & Bar 或 Brut Eatery。三个点都适合从安福路开走，预算按少酒水控制。</p></div>
+        </div>
+        <div class="route-step">
+          <div class="time">12:30</div>
+          <div><h3>安福路 → 武康路 → 湖南路</h3><p>慢慢走 <b>安福路、武康路、武康大楼、湖南路、复兴西路、永福路</b>。武康路约 1.18km，两侧有历史公寓和花园洋房。</p></div>
+        </div>
+        <div class="route-step">
+          <div class="time">15:30</div>
+          <div><h3>下午茶三选一</h3><p>Cafe On Air 拍街景，Baker & Spice 吃甜点，RAC 适合庭院座位。都在安福路/武康路附近，不需要额外绕路。</p></div>
+        </div>
+        <div class="route-step">
+          <div class="time">17:45</div>
+          <div><h3>去淮海中路 / 新天地吃泰国菜</h3><p>从武康路打车到 <b>环贸 iapm / 新天地</b> 约 15-25 分钟。也可从 <b>上海图书馆站坐 10 号线</b> 到 <b>陕西南路站</b> 或 <b>一大会址·新天地站</b>。</p></div>
+        </div>
+        <div class="route-step">
+          <div class="time">20:00</div>
+          <div><h3>外滩夜景</h3><p>晚餐后打车到 <b>外滩观景平台中山东一路</b> 或 <b>外白渡桥</b>。回酒店建议直接打车，周六晚少换乘更舒服。</p></div>
+        </div>
+      </article>
+
+      <aside class="map-card">
+        <div class="map-photo"><img src="assets/wukang.jpg" alt="武康大楼"></div>
+        <div class="map-body">
+          <h3>当天拍照核心</h3>
+          <p>安福路的街边店铺、武康大楼的红砖立面、湖南路的梧桐街角，适合穿浅色或简洁线条的衣服。</p>
+          <div class="chips"><span class="chip">安福路</span><span class="chip">武康大楼</span><span class="chip">湖南路</span><span class="chip">外滩夜景</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="meal-block">
+      <div class="meal-title"><h3>午餐：西餐 / Brunch</h3><span>安福路、东湖路、武康路一带，步行可切换</span></div>
+      <div class="venues">
+        <article class="venue"><div class="photo"><img src="assets/alimentari.jpg" alt="Alimentari Grande"></div><div class="venue-body"><div class="meta">主推 · 西餐</div><h4>Alimentari Grande</h4><p>意式 deli、三明治、意面和咖啡，适合第一顿轻松开场。人均约 120-180。</p></div></article>
+        <article class="venue"><div class="photo"><img src="assets/rac.jpg" alt="RAC Coffee & Bar"></div><div class="venue-body"><div class="meta">备选 · 西式轻食</div><h4>RAC Coffee & Bar</h4><p>可丽饼、brunch、咖啡都稳，离安福路主线很近，排队时可改下午茶。</p></div></article>
+        <article class="venue"><div class="photo"><img src="assets/western.jpg" alt="西餐沙拉"></div><div class="venue-body"><div class="meta">备选 · 西餐</div><h4>Brut Eatery</h4><p>偏轻食和融合西餐，适合不想吃太撑时选。打车或步行接回武康路都方便。</p></div></article>
+      </div>
+    </div>
+
+    <div class="meal-block">
+      <div class="meal-title"><h3>下午茶：咖啡 / 甜品</h3><span>全部贴着 Citywalk 路线</span></div>
+      <div class="venues">
+        <article class="venue"><div class="photo"><img src="assets/cafe.jpg" alt="Cafe On Air"></div><div class="venue-body"><div class="meta">主推 · 咖啡</div><h4>Cafe On Air 武康路</h4><p>窗边和街景氛围好，适合拍“路边咖啡”感；排队久就外带。</p></div></article>
+        <article class="venue"><div class="photo"><img src="assets/coffee.jpg" alt="Baker & Spice"></div><div class="venue-body"><div class="meta">备选 · 甜品</div><h4>Baker & Spice 安福路</h4><p>咖啡、蛋糕、面包都好选，适合坐 30-45 分钟避暑。</p></div></article>
+        <article class="venue"><div class="photo"><img src="assets/rac.jpg" alt="RAC 下午茶"></div><div class="venue-body"><div class="meta">备选 · 咖啡</div><h4>RAC Coffee & Bar</h4><p>如果午餐没吃 RAC，下午来喝咖啡更顺，庭院位更有氛围。</p></div></article>
+      </div>
+    </div>
+
+    <div class="meal-block">
+      <div class="meal-title"><h3>晚餐：泰国菜三选一</h3><span>淮海中路 / 新天地商圈，晚饭后去外滩顺路</span></div>
+      <div class="venues">
+        <article class="venue"><div class="photo"><img src="assets/thai.jpg" alt="泰国菜"></div><div class="venue-body"><div class="meta">主推 · 泰国菜</div><h4>Home Thai 环贸 iapm</h4><p>商场店稳定、交通好，陕西南路站直连。点冬阴功、咖喱、炒河粉，人均约 150-200。</p></div></article>
+        <article class="venue"><div class="photo"><img src="assets/thai.jpg" alt="泰式咖喱"></div><div class="venue-body"><div class="meta">备选 · 泰国菜</div><h4>Simply Thai 新天地/淮海路</h4><p>如果想晚饭后顺手逛新天地，选这一带更方便；菜品经典，环境比快餐更适合约会。</p></div></article>
+        <article class="venue"><div class="photo"><img src="assets/thai.jpg" alt="泰式餐桌"></div><div class="venue-body"><div class="meta">备选 · 泰国菜</div><h4>Thai Gallery 衡山路/徐汇段</h4><p>更偏氛围感的一档，适合想把晚餐吃得安静一点。注意控制酒水和大菜。</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <h2>Day 2：世博文化公园、豫园与外滩源</h2>
+        <p class="tagline">第二天先从酒店附近的世博文化公园开始，再去老城厢和外滩源。午餐选港式/云南菜，下午茶在外滩源附近，晚餐选粤菜或港式。</p>
+      </div>
+      <span class="pill">动线：浦东近处先玩</span>
+    </div>
+
+    <div class="day-grid">
+      <article class="route-card">
+        <div class="route-step">
+          <div class="time">09:30</div>
+          <div><h3>酒店 → 世博文化公园</h3><p>杨高南路站坐 <b>7 号线往美兰湖方向</b> 到 <b>后滩站</b>，步行进公园。打车目的地填 <b>上海世博文化公园济坤路入口</b>。</p></div>
+        </div>
+        <div class="route-step">
+          <div class="time">10:00</div>
+          <div><h3>双子山 / 后滩滨江散步</h3><p>先走绿地、湖边和滨江路。天气热就把公园控制在 90 分钟内，中午去商场吃饭降温。</p></div>
+        </div>
+        <div class="route-step">
+          <div class="time">11:45</div>
+          <div><h3>世博源 / 前滩午餐三选一</h3><p>主推港式点心或粤菜；想清爽一点就选云南菜。三个方向都在世博源、前滩太古里或附近商场，打车 10-15 分钟内。</p></div>
+        </div>
+        <div class="route-step">
+          <div class="time">13:30</div>
+          <div><h3>去豫园 / 老城厢</h3><p>省心打车填 <b>豫园商城 2 号门</b>。地铁可从世博大道坐 13 号线到马当路，换 9 号线到小南门，再步行。</p></div>
+        </div>
+        <div class="route-step">
+          <div class="time">15:30</div>
+          <div><h3>外滩源下午茶</h3><p>从豫园走到外滩源，选 Luneurs、% Arabica 或圆明园路附近甜品咖啡，等傍晚光线。</p></div>
+        </div>
+        <div class="route-step">
+          <div class="time">18:00</div>
+          <div><h3>南京东路晚餐三选一</h3><p>晚餐放在南京东路/人民广场一带：新雅粤菜馆、点都德、港式茶餐厅。吃完步行去外滩收尾。</p></div>
+        </div>
+      </article>
+
+      <aside class="map-card">
+        <div class="map-photo"><img src="assets/expo.jpg" alt="上海世博文化公园"></div>
+        <div class="map-body">
+          <h3>当天拍照核心</h3>
+          <p>上午拍世博文化公园开阔绿地，下午拍豫园传统建筑，傍晚在外滩源和外白渡桥等光线。</p>
+          <div class="chips"><span class="chip">世博文化公园</span><span class="chip">豫园</span><span class="chip">外滩源</span><span class="chip">南京东路</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="meal-block">
+      <div class="meal-title"><h3>午餐：港式 / 粤菜 / 云南菜</h3><span>世博源、前滩太古里、东方体育中心周边</span></div>
+      <div class="venues">
+        <article class="venue"><div class="photo"><img src="assets/dimsum.jpg" alt="港式点心"></div><div class="venue-body"><div class="meta">主推 · 港式点心</div><h4>点都德 世博源/前滩附近</h4><p>虾饺、烧卖、叉烧包、肠粉都好点，两个人也不会点太多，人均约 100-160。</p></div></article>
+        <article class="venue"><div class="photo"><img src="assets/dimsum.jpg" alt="粤菜餐桌"></div><div class="venue-body"><div class="meta">备选 · 粤菜</div><h4>翠园 / 唐宫类粤菜</h4><p>前滩商场里常见的粤菜选择，环境更稳，适合想坐得舒服一点。</p></div></article>
+        <article class="venue"><div class="photo"><img src="assets/dining.jpg" alt="云南菜"></div><div class="venue-body"><div class="meta">备选 · 云南菜</div><h4>云海肴 前滩/世博商圈</h4><p>汽锅鸡、菌菇、米线这类更清爽，适合第二天中午不想太油。</p></div></article>
+      </div>
+    </div>
+
+    <div class="meal-block">
+      <div class="meal-title"><h3>下午茶：外滩源咖啡 / 甜品</h3><span>圆明园路、洛克外滩源附近，步行互换</span></div>
+      <div class="venues">
+        <article class="venue"><div class="photo"><img src="assets/dessert.jpg" alt="Luneurs 甜品"></div><div class="venue-body"><div class="meta">主推 · 甜品</div><h4>Luneurs 外滩源附近</h4><p>冰淇淋、甜品和咖啡都适合休息，下午走累了很救场。</p></div></article>
+        <article class="venue"><div class="photo"><img src="assets/coffee.jpg" alt="% Arabica 咖啡"></div><div class="venue-body"><div class="meta">备选 · 咖啡</div><h4>% Arabica 外滩源/圆明园路</h4><p>白色店面和历史建筑街区很搭，适合外带边走边拍。</p></div></article>
+        <article class="venue"><div class="photo"><img src="assets/cafe.jpg" alt="外滩源咖啡馆"></div><div class="venue-body"><div class="meta">备选 · 咖啡</div><h4>圆明园路独立咖啡</h4><p>如果热门店排队，就找圆明园路、虎丘路一带的小咖啡馆坐下。</p></div></article>
+      </div>
+    </div>
+
+    <div class="meal-block">
+      <div class="meal-title"><h3>晚餐：粤菜 / 港式三选一</h3><span>南京东路、人民广场附近，吃完去外滩</span></div>
+      <div class="venues">
+        <article class="venue"><div class="photo"><img src="assets/xinya.jpg" alt="粤菜餐桌"></div><div class="venue-body"><div class="meta">主推 · 粤菜</div><h4>新雅粤菜馆 南京东路</h4><p>老字号粤菜，烧味、点心、虾仁类更适合两个人点。人均约 120-180。</p></div></article>
+        <article class="venue"><div class="photo"><img src="assets/dimsum.jpg" alt="港式点心"></div><div class="venue-body"><div class="meta">备选 · 港式</div><h4>点都德 人民广场/南京路</h4><p>如果中午没吃点心，晚上可以补上；品类多，点单更不容易踩雷。</p></div></article>
+        <article class="venue"><div class="photo"><img src="assets/dining.jpg" alt="港式茶餐厅"></div><div class="venue-body"><div class="meta">备选 · 港式茶餐厅</div><h4>新旺 / 翠华 南京路商圈</h4><p>想快一点就选茶餐厅，菠萝油、烧味饭、冻柠茶，吃完直接去步行街。</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wide">
+      <div class="note">
+        <h3>交通口诀</h3>
+        <p><b>Day 1：</b>杨高南路 7 号线到常熟路；晚餐去环贸/新天地可打车，饭后打车去外滩。</p>
+        <p><b>Day 2：</b>杨高南路 7 号线到后滩；世博到豫园直接打车最省心，晚上南京东路步行到外滩。</p>
+      </div>
+      <div class="note">
+        <h3>点单提醒</h3>
+        <p>预算按少酒水、不点超大份海鲜、不点高价套餐来估算。泰国菜优先点冬阴功、咖喱、炒河粉；港式优先点点心和烧味。</p>
+        <p>周末热门店建议提前 1-2 天看号或预约；如果排队超过 30 分钟，直接换同一餐段的备选。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <h2>图片与信息来源</h2>
+        <p class="tagline">页面图片已打包进站点，转发打开时不依赖外站热链。餐饮图片中部分为菜系氛围示意图，用于帮助快速判断风格。</p>
+      </div>
+    </div>
+    <div class="source-list">
+      景点图片：Wikimedia Commons 与上海官方公开图片。餐厅/咖啡图：SmartShanghai 公开场地图、UDN 公开图片、Unsplash 餐饮氛围图。路线信息参考上海地铁线路与公开道路资料；餐厅请以当天营业时间、排队和预约状态为准。
+    </div>
+  </section>
+
+  <footer>
+    2026 年 7 月 18-19 日上海两日约会行程。天气热时，每段室外步行控制在 60-90 分钟，中间用咖啡馆和商场降温。
+  </footer>
+</body>
+</html>
